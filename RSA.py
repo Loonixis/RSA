@@ -39,7 +39,10 @@ print("Public Key: (", e, ",", n, ")")
 print("Private Key: (", d, ",", n, ")")
 
 # enter message
-message = input("Enter the message to encrypt: ")
+# message = input("Enter the message to encrypt: ")
+
+with open("encrypt.txt", "r") as file:
+    message = file.read()
 
 #encrypt the text
 message_asc = [ord(char) for char in message]
@@ -50,3 +53,7 @@ print("Cipher Text: ", cipher)
 message_decoded = [pow(c, d, n) for c in cipher]
 message_rec = "".join(chr(m) for m in message_decoded)
 print("Decrypted message:", message_rec)
+
+# store it back to file
+with open("decrypt.txt", "w") as file:
+    file.write(message_rec)
