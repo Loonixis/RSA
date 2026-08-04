@@ -20,6 +20,6 @@ A simple implementation of RSA in Python for learning the stuff. This project wa
 
 - **Decryption**
   - Compute plaintext `m = c^d mod n`
-  - Convert integer message back into bytes (if applicable)
+  - Convert integer message back into bytes
 
 
